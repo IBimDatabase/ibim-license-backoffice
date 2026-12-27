@@ -59,9 +59,19 @@ class ProductLicenseKeys extends Model
         $productLicenseKeys->license_type = (key_exists('license_type', $data)) ? $data['license_type']: $productLicenseKeys->license_type;
         $productLicenseKeys->license_key = (key_exists('license_key', $data)) ? $data['license_key']: $productLicenseKeys->license_key;
         $productLicenseKeys->mac_address = (key_exists('mac_address', $data)) ? $data['mac_address']: $productLicenseKeys->mac_address;
-        if (array_key_exists('trimble_email', $data) && ($productLicenseKeys->trimble_email === null || $productLicenseKeys->trimble_email === '') && !empty($data['trimble_email'])) 
+        if (array_key_exists('trimble_email', $data)) 
         {
-            $productLicenseKeys->trimble_email = strtolower(trim($data['trimble_email']));
+            $newEmail = strtolower(trim((string) $data['trimble_email']));
+            $isReset  = array_key_exists('mac_address', $data) && empty($data['mac_address']);
+
+            if ($newEmail === '' && $isReset) 
+            {
+                $productLicenseKeys->trimble_email = '';
+            } 
+            elseif ($newEmail !== '' && ($productLicenseKeys->trimble_email === null || $productLicenseKeys->trimble_email === '')) 
+            {
+                $productLicenseKeys->trimble_email = $newEmail;
+            }
         }
         $productLicenseKeys->license_info = (key_exists('license_info', $data)) ? $data['license_info']: $productLicenseKeys->license_info;
         $productLicenseKeys->expiry_date = (key_exists('expiry_date', $data)) ? $data['expiry_date']: $productLicenseKeys->expiry_date;
