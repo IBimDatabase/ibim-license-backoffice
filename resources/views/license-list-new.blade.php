@@ -1,30 +1,32 @@
 @extends('layouts.main')
 @section('content')
-<style>
-    .nav-link {
-        color: #495057;
-    }
+    <style>
+        .nav-link {
+            color: #495057;
+        }
 
-    .nav-link:hover,
-    .nav-link:focus {
-      color: unset;
-    }
+        .nav-link:hover,
+        .nav-link:focus {
+            color: unset;
+        }
 
-    .nav-link.active {
-      color: #f53939 !important;
-    }
-    .date-filter {
-        display: flex;
-        flex-wrap: nowrap;
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: center;
-        gap: 20px;
-    }
-    .date-filter>datepicker{
-        max-width: 250px;
-        margin: 0;
-    }
+        .nav-link.active {
+            color: #f53939 !important;
+        }
+
+        .date-filter {
+            display: flex;
+            flex-wrap: nowrap;
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .date-filter>datepicker {
+            max-width: 250px;
+            margin: 0;
+        }
     </style>
     <div class="container-fluid py-4" ng-controller="licenseControllerV1">
         <div class="row">
@@ -55,15 +57,22 @@
                     </div>
                     {{-- <div class="m-2 row date-filter">
                         <datepicker date-format="dd-MM-yyyy">
-                            <input  type="text" class="form-control" ng-model="expiryFromDateFilter" ng-change="applyDateFilter()" placeholder="From...">
+                            <input type="text" class="form-control" ng-model="expiryFromDateFilter"
+                                ng-change="applyDateFilter()" placeholder="From...">
                         </datepicker>
                         <datepicker date-format="dd-MM-yyyy">
-                            <input  type="text" class="form-control mt-1 py-2" ng-model="expiryToDateFilter" ng-change="applyDateFilter()" placeholder="To...">
+                            <input type="text" class="form-control mt-1 py-2" ng-model="expiryToDateFilter"
+                                ng-change="applyDateFilter()" placeholder="To...">
                         </datepicker>
-                        <button ng-class="{show: expiryFromDateFilter && expiryToDateFilter}" type="button" class="hide-on-load btn bg-warning mb-0 mt-1 rounded-5 w-10 text-white" ng-click="clearDateFilter()">
+                        <button ng-class="{show: expiryFromDateFilter && expiryToDateFilter}" type="button"
+                            class="hide-on-load btn bg-warning mb-0 mt-1 rounded-5 w-10 text-white"
+                            ng-click="clearDateFilter()">
                             Clear
                         </button>
-                        <button ng-class="{show: expiryFromDateFilter && expiryToDateFilter && showDownload && licenselist.length > 0 && !loading}" type="button" class="hide-on-load btn bg-info mb-0 mt-1 rounded-5 w-20 text-white" ng-click="downloadExcel()">
+                        <button
+                            ng-class="{show: expiryFromDateFilter && expiryToDateFilter && showDownload && licenselist.length > 0 && !loading}"
+                            type="button" class="hide-on-load btn bg-info mb-0 mt-1 rounded-5 w-20 text-white"
+                            ng-click="downloadExcel()">
                             Download Excel
                         </button>
                     </div> --}}
@@ -82,28 +91,39 @@
                                         <span class="font-weight-bolder text-dark" ng-bind="dataFrom ? dataFrom : 0"></span>
                                         <span class="text-brown">to</span>
                                         <!--<span class="font-weight-bolder text-dark" ng-bind="dataTo ? dataTo : 0"></span>-->
-                                        <input type="number" class="form-control" style="width:70px; display:inline-block" ng-model="perPage" ng-change="changePerPage()" min="1" placeholder="Rows">
+                                        <input type="number" class="form-control" style="width:70px; display:inline-block"
+                                            ng-model="perPage" ng-change="changePerPage()" min="1" placeholder="Rows">
                                         <span class="text-brown">of</span>
                                         <span class="font-weight-bolder text-dark" ng-bind="totalData"></span>
                                         <span class="text-brown">Results</span>
                                     </div>
                                     <div class="pt-2 font-weight-bolder text-dark hide-on-load"
                                         ng-class="{show: !totalData}" ng-bind="'No Results'"></div>
-                                    <div>
+                                    <!-- Filter buttons -->
+                                    <div class="d-flex align-items-center flex-shrink-0" style="gap: 8px;">
+
                                         <a href="javascript:void(0)"
-                                            class="btn bg-dark mb-0 px-3 global-filter-toggle-btn mt-1 rounded-0 text-white"
-                                            type="button" ng-click="globaltogglefilters()" ng-class="{show: 1}">
+                                            class="btn bg-dark px-3 global-filter-toggle-btn rounded-0 text-white"
+                                            type="button" ng-click="globaltogglefilters()" ng-class="{show: 1}"
+                                            style="margin:0;">
+
                                             <i ng-show="!globalFiltersToggle" class="fa fa-search fa-2x"></i>
+
                                             <i ng-show="globalFiltersToggle" class="fa fa-times fa-2x"></i>
                                         </a>
+
                                         <a href="javascript:void(0)"
-                                            class="btn bg-info mb-0 mt-1 rounded-0 filter-toggle-btn text-white"
-                                            type="button" ng-click="togglefilters()" ng-class="{show: !filtersToggle}"
-                                            ng-bind="'Show Filters'"></a>
+                                            class="btn bg-info rounded-0 filter-toggle-btn text-white" type="button"
+                                            ng-click="togglefilters()" ng-class="{show: !filtersToggle}"
+                                            ng-bind="'Show Filters'" style="margin:0;">
+                                        </a>
+
                                         <a href="javascript:void(0)"
-                                            class="btn bg-warning mb-0 mt-1 rounded-0 filter-toggle-btn text-white"
-                                            type="button" ng-click="togglefilters()" ng-class="{show: filtersToggle}"
-                                            ng-bind="'Hide Filters'"></a>
+                                            class="btn bg-warning rounded-0 filter-toggle-btn text-white" type="button"
+                                            ng-click="togglefilters()" ng-class="{show: filtersToggle}"
+                                            ng-bind="'Hide Filters'" style="margin:0;">
+                                        </a>
+
                                     </div>
                                 </div>
 
@@ -131,55 +151,59 @@
                                                     Customer Email <i class="fa fa-sort" aria-hidden="true"></i>
                                                 </th>
                                                 <th class="text-left text-uppercase text-info text-xs font-weight-bolder"
+                                                    ng-click="sortByField('trimble_email')">
+                                                    Trimble Email <i class="fa fa-sort" aria-hidden="true"></i>
+                                                </th>
+                                                <th class="text-left text-uppercase text-info text-xs font-weight-bolder"
                                                     ng-click="sortByField('status')">
                                                     Status <i class="fa fa-sort" aria-hidden="true"></i>
                                                 </th>
-                                                <th
-                                                    class="text-left text-uppercase text-info text-xs font-weight-bolder">
+                                                <th class="text-left text-uppercase text-info text-xs font-weight-bolder">
                                                     Action
                                                 </th>
                                             </tr>
                                         </thead>
                                         <tbody>
-
                                             <tr class="global-search-row" ng-class="{show: globalFiltersToggle}">
                                                 <td colspan="4"></td>
                                                 <td colspan="3">
-                                                    <input type="text" class="form-control"
-                                                        ng-model="licenseGlobalSearch" ng-change="callPaginateData()"
-                                                        placeholder="Search Here...">
+                                                    <input type="text" class="form-control" ng-model="licenseGlobalSearch"
+                                                        ng-change="callPaginateData()" placeholder="Search Here...">
                                                 </td>
                                             </tr>
 
                                             <tr class="filter-row" ng-class="{show: filtersToggle}">
                                                 <td></td>
                                                 <td>
-                                                    <input type="text" class="form-control"
-                                                        ng-model="productNameFilter" ng-change="callPaginateData()"
-                                                        placeholder="Search Here...">
+                                                    <input type="text" class="form-control" ng-model="productNameFilter"
+                                                        ng-change="callPaginateData()" placeholder="Search Here...">
                                                 </td>
                                                 <td>
-                                                    <input type="text" class="form-control"
-                                                        ng-model="licenseTypeFilter" ng-change="callPaginateData()"
-                                                        placeholder="Search Here...">
+                                                    <input type="text" class="form-control" ng-model="licenseTypeFilter"
+                                                        ng-change="callPaginateData()" placeholder="Search Here...">
                                                 </td>
                                                 <td>
                                                     <input type="text" class="form-control" ng-model="licenseFilter"
                                                         ng-change="callPaginateData()" placeholder="Search Here...">
                                                 </td>
                                                 <!--<td>
-                                                                <input type="text" class="form-control" ng-model="macAddressFilter" ng-change="callPaginateData()" placeholder="Search Here...">
-                                                            </td>
-                                                            <td>
-                                                                <input type="text" class="form-control" ng-model="orderReferenceNoFilter" ng-change="callPaginateData()" placeholder="Search Here...">
-                                                            </td>
-                                                            <td>
-                                                                <input type="text" class="form-control" ng-model="orderSourceFilter" ng-change="callPaginateData()" placeholder="Search Here...">
-                                                            </td>
-                                                            -->
+                                                                                <input type="text" class="form-control" ng-model="macAddressFilter" ng-change="callPaginateData()" placeholder="Search Here...">
+                                                                            </td>
+                                                                            <td>
+                                                                                <input type="text" class="form-control" ng-model="orderReferenceNoFilter" ng-change="callPaginateData()" placeholder="Search Here...">
+                                                                            </td>
+                                                                            <td>
+                                                                                <input type="text" class="form-control" ng-model="orderSourceFilter" ng-change="callPaginateData()" placeholder="Search Here...">
+                                                                            </td>
+                                                                            -->
                                                 <td>
                                                     <input type="text" class="form-control" ng-model="emailFilter"
                                                         ng-change="callPaginateData()" placeholder="Search Here...">
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control" ng-model="trimbleEmailFilter"
+                                                        ng-change="callPaginateData()" placeholder="Search Here...">
+                                                          <small class="text-muted" ng-bind="trimbleEmailFilter"></small>
                                                 </td>
                                                 <td>
                                                     <select class="form-control" ng-model="statusFilter"
@@ -191,22 +215,22 @@
                                                     </select>
                                                 </td>
                                                 <!-- <td>
-                                                                <datepicker date-format="dd-MM-yyyy">
-                                                                    <input  type="text" class="form-control" ng-model="purchaseFromDateFilter" ng-change="getPaginateData()" placeholder="From...">
-                                                                </datepicker>
-                                                                <datepicker date-format="dd-MM-yyyy">
-                                                                    <input  type="text" class="form-control mt-1" ng-model="purchaseToDateFilter" ng-change="getPaginateData()" placeholder="To...">
-                                                                </datepicker>
-                                                            </td>
-                                                            <td>
-                                                                <datepicker date-format="dd-MM-yyyy">
-                                                                    <input  type="text" class="form-control" ng-model="expiryFromDateFilter" ng-change="getPaginateData()" placeholder="From...">
-                                                                </datepicker>
-                                                                <datepicker date-format="dd-MM-yyyy">
-                                                                    <input  type="text" class="form-control mt-1" ng-model="expiryToDateFilter" ng-change="getPaginateData()" placeholder="To...">
-                                                                </datepicker>
-                                                            </td>
-                                                            <td></td> -->
+                                                                                <datepicker date-format="dd-MM-yyyy">
+                                                                                    <input  type="text" class="form-control" ng-model="purchaseFromDateFilter" ng-change="getPaginateData()" placeholder="From...">
+                                                                                </datepicker>
+                                                                                <datepicker date-format="dd-MM-yyyy">
+                                                                                    <input  type="text" class="form-control mt-1" ng-model="purchaseToDateFilter" ng-change="getPaginateData()" placeholder="To...">
+                                                                                </datepicker>
+                                                                            </td>
+                                                                            <td>
+                                                                                <datepicker date-format="dd-MM-yyyy">
+                                                                                    <input  type="text" class="form-control" ng-model="expiryFromDateFilter" ng-change="getPaginateData()" placeholder="From...">
+                                                                                </datepicker>
+                                                                                <datepicker date-format="dd-MM-yyyy">
+                                                                                    <input  type="text" class="form-control mt-1" ng-model="expiryToDateFilter" ng-change="getPaginateData()" placeholder="To...">
+                                                                                </datepicker>
+                                                                            </td>
+                                                                            <td></td> -->
                                                 <td></td>
                                             </tr>
 
@@ -214,8 +238,8 @@
                                                 ng-repeat="license in licenselist | orderBy: sortBy : reverse"
                                                 ng-class="{show: licenselist}">
                                                 <td class="ps-4">
-                                                    <p class="text-xs font-weight-bold mb-0"
-                                                        ng-bind="($index + dataFrom)"></p>
+                                                    <p class="text-xs font-weight-bold mb-0" ng-bind="($index + dataFrom)">
+                                                    </p>
                                                 </td>
                                                 <td class="ps-4">
                                                     <p class="text-xs font-weight-bold mb-0"
@@ -244,20 +268,24 @@
                                                         title="Copy"></i>
                                                 </td>
                                                 <!--
-                                                            <td class="ps-4 text-nowrap">
-                                                                <span class="text-xs font-weight-bold me-1" ng-bind="license.mac_address"></span>
-                                                                <i class="fas fa-eraser text-danger cursor-pointer" data-bs-toggle="modal" data-bs-target="#alertModal" ng-click="getLicenseId(license, ($index + 1), 'EmptyMACAlert')" ng-show="license.mac_address" title="Reset MAC Address"></i>
-                                                            </td>
-                                                            <td class="ps-4">
-                                                                <span class="text-xs font-weight-bold" ng-bind="license.order.order_reference_no"></span>
-                                                            </td>
-                                                            <td class="ps-4">
-                                                                <span class="text-xs font-weight-bold" ng-bind="license.order.order_source"></span>
-                                                            </td>
-                                                            -->
+                                                                            <td class="ps-4 text-nowrap">
+                                                                                <span class="text-xs font-weight-bold me-1" ng-bind="license.mac_address"></span>
+                                                                                <i class="fas fa-eraser text-danger cursor-pointer" data-bs-toggle="modal" data-bs-target="#alertModal" ng-click="getLicenseId(license, ($index + 1), 'EmptyMACAlert')" ng-show="license.mac_address" title="Reset MAC Address"></i>
+                                                                            </td>
+                                                                            <td class="ps-4">
+                                                                                <span class="text-xs font-weight-bold" ng-bind="license.order.order_reference_no"></span>
+                                                                            </td>
+                                                                            <td class="ps-4">
+                                                                                <span class="text-xs font-weight-bold" ng-bind="license.order.order_source"></span>
+                                                                            </td>
+                                                                            -->
                                                 <td class="ps-4">
                                                     <span class="text-xs font-weight-bold"
                                                         ng-bind="license.customer.email"></span>
+                                                </td>
+                                                <td class="ps-4">
+                                                    <span class="text-xs font-weight-bold"
+                                                        ng-bind="license.trimble_email"></span>
                                                 </td>
                                                 <td class="ps-4">
                                                     <p class="text-sm font-weight-bold text-capitalize mb-0">
@@ -278,17 +306,17 @@
 
                                                 <td class="text-center">
                                                     <!-- <a href="javascript:void(0);" class="me-1" data-bs-toggle="modal" data-bs-target="#updateModal" ng-if="license.status != 'EXPIRED' && license.status != 'DEACTIVATED'" ng-click="getCustomerDetails(license.id)" title="Update">
-                                                                    <i class="fas fa-edit text-info"></i>
-                                                                </a> -->
+                                                                                    <i class="fas fa-edit text-info"></i>
+                                                                                </a> -->
                                                     <div class="col">
-                                                        <a href="javascript:void(0);" class="me-1"
-                                                            data-bs-toggle="modal" data-bs-target="#licenseDetailModal"
+                                                        <a href="javascript:void(0);" class="me-1" data-bs-toggle="modal"
+                                                            data-bs-target="#licenseDetailModal"
                                                             ng-click="getlicenseDetails(license.license_uuid)"
                                                             title="License Details">
                                                             <i class="fas fa-eye text-info"></i>
                                                         </a>
-                                                        <a href="javascript:void(0);" class="me-1"
-                                                            data-bs-toggle="modal" data-bs-target="#LicenseHistoryModal"
+                                                        <a href="javascript:void(0);" class="me-1" data-bs-toggle="modal"
+                                                            data-bs-target="#LicenseHistoryModal"
                                                             ng-click="getLicenseHistory(license.license_uuid)"
                                                             title="License History">
                                                             <i class="fas fa-history text-info"></i>
@@ -311,8 +339,8 @@
                                                             title="Activate License">
                                                             <i class="fa fa-hand-o-right text-success"></i>
                                                         </a>
-                                                        <a href="javascript:void(0);" class="me-1"
-                                                            data-bs-toggle="modal" data-bs-target="#alertModal"
+                                                        <a href="javascript:void(0);" class="me-1" data-bs-toggle="modal"
+                                                            data-bs-target="#alertModal"
                                                             ng-click="getLicenseId(license, '', 'DeleteAlert');"
                                                             title="Delete License">
                                                             <i class="fas fa-trash text-danger"></i>
@@ -320,15 +348,15 @@
                                                     </div>
 
                                                     <div class="col">
-                                                        <a href="javascript:void(0);" class="me-1"
-                                                            data-bs-toggle="modal" data-bs-target="#renewModal"
+                                                        <a href="javascript:void(0);" class="me-1" data-bs-toggle="modal"
+                                                            data-bs-target="#renewModal"
                                                             ng-click="getRenewData(license, license.product); getLicenseCodes();"
                                                             ng-show="['PURCHASED', 'EXPIRED'].includes(license.status)"
                                                             title="Renew License">
                                                             <i class="fa fa-refresh text-primary"></i>
                                                         </a>
-                                                        <a href="javascript:void(0);" class="me-1"
-                                                            data-bs-toggle="modal" data-bs-target="#alertModal"
+                                                        <a href="javascript:void(0);" class="me-1" data-bs-toggle="modal"
+                                                            data-bs-target="#alertModal"
                                                             ng-click="getLicenseId(license, '', 'ResetMACAlert');"
                                                             ng-show="license.status == 'PURCHASED'"
                                                             title="Reset Mac License">
@@ -360,37 +388,63 @@
                                     <div class="loader-gif"></div>
                                 </div>
 
-                                <div class="px-4 py-2 bg-light-gray d-flex flex-row justify-content-between">
-                                    <div class="pt-2 hide-on-load" ng-class="{show: totalData}">
+
+                                <div
+                                    class="px-4 py-2 bg-light-gray d-flex flex-row justify-content-between align-items-center">
+
+                                    <div class="pt-2 hide-on-load d-flex align-items-center flex-wrap"
+                                        ng-class="{show: totalData}">
+
                                         <span class="text-brown">Showing</span>
-                                        <span class="font-weight-bolder text-dark"
+
+                                        <span class="font-weight-bolder text-dark mx-1"
                                             ng-bind="dataFrom ? dataFrom : 0"></span>
+
                                         <span class="text-brown">to</span>
-                                        <!--<span class="font-weight-bolder text-dark" ng-bind="dataTo ? dataTo : 0"></span>-->
-                                        <input type="number" class="form-control" style="width:70px; display:inline-block" ng-model="perPage" ng-change="changePerPage()" min="1" placeholder="Rows">
+
+                                        <input type="number" class="form-control mx-1"
+                                            style="width:70px; display:inline-block" ng-model="perPage"
+                                            ng-change="changePerPage()" min="1" placeholder="Rows">
+
                                         <span class="text-brown">of</span>
-                                        <span class="font-weight-bolder text-dark" ng-bind="totalData"></span>
+
+                                        <span class="font-weight-bolder text-dark mx-1" ng-bind="totalData"></span>
+
                                         <span class="text-brown">Results</span>
                                     </div>
+
                                     <div class="pt-2 font-weight-bolder text-dark hide-on-load"
-                                        ng-class="{show: !totalData}" ng-bind="'No Results'"></div>
-                                    <div>
+                                        ng-class="{show: !totalData}" ng-bind="'No Results'">
+                                    </div>
+
+                                    <!-- Filter buttons -->
+                                    <div class="d-flex align-items-center flex-shrink-0" style="gap: 8px;">
+
                                         <a href="javascript:void(0)"
-                                            class="btn bg-dark mb-0 px-3 global-filter-toggle-btn mt-1 rounded-0 text-white"
-                                            type="button" ng-click="globaltogglefilters()" ng-class="{show: 1}">
+                                            class="btn bg-dark px-3 global-filter-toggle-btn rounded-0 text-white"
+                                            type="button" ng-click="globaltogglefilters()" ng-class="{show: 1}"
+                                            style="margin:0;">
+
                                             <i ng-show="!globalFiltersToggle" class="fa fa-search fa-2x"></i>
+
                                             <i ng-show="globalFiltersToggle" class="fa fa-times fa-2x"></i>
                                         </a>
+
                                         <a href="javascript:void(0)"
-                                            class="btn bg-info mb-0 mt-1 rounded-0 filter-toggle-btn text-white"
-                                            type="button" ng-click="togglefilters()" ng-class="{show: !filtersToggle}"
-                                            ng-bind="'Show Filters'"></a>
+                                            class="btn bg-info rounded-0 filter-toggle-btn text-white" type="button"
+                                            ng-click="togglefilters()" ng-class="{show: !filtersToggle}"
+                                            ng-bind="'Show Filters'" style="margin:0;">
+                                        </a>
+
                                         <a href="javascript:void(0)"
-                                            class="btn bg-warning mb-0 mt-1 rounded-0 filter-toggle-btn text-white"
-                                            type="button" ng-click="togglefilters()" ng-class="{show: filtersToggle}"
-                                            ng-bind="'Hide Filters'"></a>
+                                            class="btn bg-warning rounded-0 filter-toggle-btn text-white" type="button"
+                                            ng-click="togglefilters()" ng-class="{show: filtersToggle}"
+                                            ng-bind="'Hide Filters'" style="margin:0;">
+                                        </a>
+
                                     </div>
                                 </div>
+
 
                                 <div class="table-responsive p-0 border-top">
                                     <table class="table align-items-center mb-0">
@@ -417,12 +471,15 @@
                                                     Customer Email <i class="fa fa-sort" aria-hidden="true"></i>
                                                 </th>
                                                 <th class="text-left text-uppercase text-info text-xs font-weight-bolder"
+                                                    ng-click="sortByField('trimble_email')">
+                                                    Trimbe Email <i class="fa fa-sort" aria-hidden="true"></i>
+                                                </th>
+                                                <th class="text-left text-uppercase text-info text-xs font-weight-bolder"
                                                     ng-click="sortByField('status')">
                                                     Status <i class="fa fa-sort" aria-hidden="true"></i>
                                                 </th>
 
-                                                <th
-                                                    class="text-left text-uppercase text-info text-xs font-weight-bolder">
+                                                <th class="text-left text-uppercase text-info text-xs font-weight-bolder">
                                                     Action
                                                 </th>
                                             </tr>
@@ -432,41 +489,43 @@
                                             <tr class="global-search-row" ng-class="{show: globalFiltersToggle}">
                                                 <td colspan="4"></td>
                                                 <td colspan="3">
-                                                    <input type="text" class="form-control"
-                                                        ng-model="licenseGlobalSearch" ng-change="callPaginateData()"
-                                                        placeholder="Search Here...">
+                                                    <input type="text" class="form-control" ng-model="licenseGlobalSearch"
+                                                        ng-change="callPaginateData()" placeholder="Search Here...">
                                                 </td>
                                             </tr>
 
                                             <tr class="filter-row" ng-class="{show: filtersToggle}">
                                                 <td></td>
                                                 <td>
-                                                    <input type="text" class="form-control"
-                                                        ng-model="productNameFilter" ng-change="callPaginateData()"
-                                                        placeholder="Search Here...">
+                                                    <input type="text" class="form-control" ng-model="productNameFilter"
+                                                        ng-change="callPaginateData()" placeholder="Search Here...">
                                                 </td>
                                                 <td>
-                                                    <input type="text" class="form-control"
-                                                        ng-model="licenseTypeFilter" ng-change="callPaginateData()"
-                                                        placeholder="Search Here...">
+                                                    <input type="text" class="form-control" ng-model="licenseTypeFilter"
+                                                        ng-change="callPaginateData()" placeholder="Search Here...">
                                                 </td>
                                                 <td>
                                                     <input type="text" class="form-control" ng-model="licenseFilter"
                                                         ng-change="callPaginateData()" placeholder="Search Here...">
                                                 </td>
                                                 <!--<td>
-                                                                <input type="text" class="form-control" ng-model="macAddressFilter" ng-change="callPaginateData()" placeholder="Search Here...">
-                                                            </td>
-                                                            <td>
-                                                                <input type="text" class="form-control" ng-model="orderReferenceNoFilter" ng-change="callPaginateData()" placeholder="Search Here...">
-                                                            </td>
-                                                            <td>
-                                                                <input type="text" class="form-control" ng-model="orderSourceFilter" ng-change="callPaginateData()" placeholder="Search Here...">
-                                                            </td>
-                                                            -->
+                                                                                <input type="text" class="form-control" ng-model="macAddressFilter" ng-change="callPaginateData()" placeholder="Search Here...">
+                                                                            </td>
+                                                                            <td>
+                                                                                <input type="text" class="form-control" ng-model="orderReferenceNoFilter" ng-change="callPaginateData()" placeholder="Search Here...">
+                                                                            </td>
+                                                                            <td>
+                                                                                <input type="text" class="form-control" ng-model="orderSourceFilter" ng-change="callPaginateData()" placeholder="Search Here...">
+                                                                            </td>
+                                                                            -->
                                                 <td>
                                                     <input type="text" class="form-control" ng-model="emailFilter"
                                                         ng-change="callPaginateData()" placeholder="Search Here...">
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control" ng-model="trimbleEmailFilter"
+                                                        ng-change="callPaginateData()" placeholder="Search Here...">
+                                                          <small class="text-muted" ng-bind="trimbleEmailFilter"></small>
                                                 </td>
                                                 <td>
                                                     <select class="form-control" ng-model="statusFilter"
@@ -478,22 +537,22 @@
                                                     </select>
                                                 </td>
                                                 <!-- <td>
-                                                                <datepicker date-format="dd-MM-yyyy">
-                                                                    <input  type="text" class="form-control" ng-model="purchaseFromDateFilter" ng-change="getPaginateData()" placeholder="From...">
-                                                                </datepicker>
-                                                                <datepicker date-format="dd-MM-yyyy">
-                                                                    <input  type="text" class="form-control mt-1" ng-model="purchaseToDateFilter" ng-change="getPaginateData()" placeholder="To...">
-                                                                </datepicker>
-                                                            </td>
-                                                            <td>
-                                                                <datepicker date-format="dd-MM-yyyy">
-                                                                    <input  type="text" class="form-control" ng-model="expiryFromDateFilter" ng-change="getPaginateData()" placeholder="From...">
-                                                                </datepicker>
-                                                                <datepicker date-format="dd-MM-yyyy">
-                                                                    <input  type="text" class="form-control mt-1" ng-model="expiryToDateFilter" ng-change="getPaginateData()" placeholder="To...">
-                                                                </datepicker>
-                                                            </td>
-                                                            <td></td> -->
+                                                                                <datepicker date-format="dd-MM-yyyy">
+                                                                                    <input  type="text" class="form-control" ng-model="purchaseFromDateFilter" ng-change="getPaginateData()" placeholder="From...">
+                                                                                </datepicker>
+                                                                                <datepicker date-format="dd-MM-yyyy">
+                                                                                    <input  type="text" class="form-control mt-1" ng-model="purchaseToDateFilter" ng-change="getPaginateData()" placeholder="To...">
+                                                                                </datepicker>
+                                                                            </td>
+                                                                            <td>
+                                                                                <datepicker date-format="dd-MM-yyyy">
+                                                                                    <input  type="text" class="form-control" ng-model="expiryFromDateFilter" ng-change="getPaginateData()" placeholder="From...">
+                                                                                </datepicker>
+                                                                                <datepicker date-format="dd-MM-yyyy">
+                                                                                    <input  type="text" class="form-control mt-1" ng-model="expiryToDateFilter" ng-change="getPaginateData()" placeholder="To...">
+                                                                                </datepicker>
+                                                                            </td>
+                                                                            <td></td> -->
                                                 <td></td>
                                             </tr>
 
@@ -501,13 +560,13 @@
                                                 ng-repeat="license in licenselist | orderBy: sortBy : reverse"
                                                 ng-class="{show: licenselist}">
                                                 <td class="ps-4">
-                                                    <p class="text-xs font-weight-bold mb-0"
-                                                        ng-bind="($index + dataFrom)"></p>
+                                                    <p class="text-xs font-weight-bold mb-0" ng-bind="($index + dataFrom)">
+                                                    </p>
                                                 </td>
                                                 <td class="ps-4">
                                                     <p class="text-xs font-weight-bold mb-0">
-                                                        <a href="javascript:void(0);" class="me-1"
-                                                            data-bs-toggle="modal" data-bs-target="#LicenseProductModal"
+                                                        <a href="javascript:void(0);" class="me-1" data-bs-toggle="modal"
+                                                            data-bs-target="#LicenseProductModal"
                                                             ng-click="getLicenseProduct(license.license_key)">
                                                             <b>
                                                                 [[license.package.package_name]]
@@ -532,20 +591,24 @@
                                                         title="Copy"></i>
                                                 </td>
                                                 <!--
-                                                            <td class="ps-4 text-nowrap">
-                                                                <span class="text-xs font-weight-bold me-1" ng-bind="license.mac_address"></span>
-                                                                <i class="fas fa-eraser text-danger cursor-pointer" data-bs-toggle="modal" data-bs-target="#alertModal" ng-click="getLicenseId(license, ($index + 1), 'EmptyMACAlert')" ng-show="license.mac_address" title="Reset MAC Address"></i>
-                                                            </td>
-                                                            <td class="ps-4">
-                                                                <span class="text-xs font-weight-bold" ng-bind="license.order.order_reference_no"></span>
-                                                            </td>
-                                                            <td class="ps-4">
-                                                                <span class="text-xs font-weight-bold" ng-bind="license.order.order_source"></span>
-                                                            </td>
-                                                            -->
+                                                                            <td class="ps-4 text-nowrap">
+                                                                                <span class="text-xs font-weight-bold me-1" ng-bind="license.mac_address"></span>
+                                                                                <i class="fas fa-eraser text-danger cursor-pointer" data-bs-toggle="modal" data-bs-target="#alertModal" ng-click="getLicenseId(license, ($index + 1), 'EmptyMACAlert')" ng-show="license.mac_address" title="Reset MAC Address"></i>
+                                                                            </td>
+                                                                            <td class="ps-4">
+                                                                                <span class="text-xs font-weight-bold" ng-bind="license.order.order_reference_no"></span>
+                                                                            </td>
+                                                                            <td class="ps-4">
+                                                                                <span class="text-xs font-weight-bold" ng-bind="license.order.order_source"></span>
+                                                                            </td>
+                                                                            -->
                                                 <td class="ps-4">
                                                     <span class="text-xs font-weight-bold"
                                                         ng-bind="license.customer.email"></span>
+                                                </td>
+                                                 <td class="ps-4">
+                                                    <span class="text-xs font-weight-bold"
+                                                        ng-bind="license.trimble_email"></span>
                                                 </td>
                                                 <td class="ps-4">
                                                     <p class="text-sm font-weight-bold text-capitalize mb-0">
@@ -564,27 +627,27 @@
                                                     </p>
                                                 </td>
                                                 <!-- <td class="ps-4 text-nowrap">
-                                                                <span class="text-secondary text-xs font-weight-bold" ng-bind="license.purchased_date | strToDate | date : 'dd-MM-y'"></span>
-                                                            </td>
-                                                            <td class="ps-4 text-nowrap">
-                                                                <span class="text-secondary text-xs font-weight-bold" ng-bind="license.expiry_date | strToDate | date : 'dd-MM-y'"></span>
-                                                            </td>
-                                                            <td class="ps-4 text-nowrap">
-                                                                <span class="text-secondary text-xs font-weight-bold" ng-bind="license.created_at | strToDate | date : 'dd-MM-y hh:mm:ss a'"></span>
-                                                            </td> -->
+                                                                                <span class="text-secondary text-xs font-weight-bold" ng-bind="license.purchased_date | strToDate | date : 'dd-MM-y'"></span>
+                                                                            </td>
+                                                                            <td class="ps-4 text-nowrap">
+                                                                                <span class="text-secondary text-xs font-weight-bold" ng-bind="license.expiry_date | strToDate | date : 'dd-MM-y'"></span>
+                                                                            </td>
+                                                                            <td class="ps-4 text-nowrap">
+                                                                                <span class="text-secondary text-xs font-weight-bold" ng-bind="license.created_at | strToDate | date : 'dd-MM-y hh:mm:ss a'"></span>
+                                                                            </td> -->
                                                 <td class="text-center">
                                                     <!-- <a href="javascript:void(0);" class="me-1" data-bs-toggle="modal" data-bs-target="#updateModal" ng-if="license.status != 'EXPIRED' && license.status != 'DEACTIVATED'" ng-click="getCustomerDetails(license.id)" title="Update">
-                                                                    <i class="fas fa-edit text-info"></i>
-                                                                </a> -->
+                                                                                    <i class="fas fa-edit text-info"></i>
+                                                                                </a> -->
                                                     <div class="col">
-                                                        <a href="javascript:void(0);" class="me-1"
-                                                            data-bs-toggle="modal" data-bs-target="#licenseDetailModal"
+                                                        <a href="javascript:void(0);" class="me-1" data-bs-toggle="modal"
+                                                            data-bs-target="#licenseDetailModal"
                                                             ng-click="getlicenseDetails(license.license_uuid)"
                                                             title="License Details">
                                                             <i class="fas fa-eye text-info"></i>
                                                         </a>
-                                                        <a href="javascript:void(0);" class="me-1"
-                                                            data-bs-toggle="modal" data-bs-target="#LicenseHistoryModal"
+                                                        <a href="javascript:void(0);" class="me-1" data-bs-toggle="modal"
+                                                            data-bs-target="#LicenseHistoryModal"
                                                             ng-click="getLicenseHistory(license.license_uuid)"
                                                             title="License History">
                                                             <i class="fas fa-history text-info"></i>
@@ -607,8 +670,8 @@
                                                             title="Activate License">
                                                             <i class="fa fa-hand-o-right text-success"></i>
                                                         </a>
-                                                        <a href="javascript:void(0);" class="me-1"
-                                                            data-bs-toggle="modal" data-bs-target="#alertModal"
+                                                        <a href="javascript:void(0);" class="me-1" data-bs-toggle="modal"
+                                                            data-bs-target="#alertModal"
                                                             ng-click="getLicenseId(license, '', 'DeleteAlert');"
                                                             title="Delete License">
                                                             <i class="fas fa-trash text-danger"></i>
@@ -616,15 +679,15 @@
                                                     </div>
 
                                                     <div class="col">
-                                                        <a href="javascript:void(0);" class="me-1"
-                                                            data-bs-toggle="modal" data-bs-target="#renewModal"
+                                                        <a href="javascript:void(0);" class="me-1" data-bs-toggle="modal"
+                                                            data-bs-target="#renewModal"
                                                             ng-click="getRenewData(license, license.product); getLicenseCodes();"
                                                             ng-show="['PURCHASED', 'EXPIRED'].includes(license.status)"
                                                             title="Renew License">
                                                             <i class="fa fa-refresh text-primary"></i>
                                                         </a>
-                                                        <a href="javascript:void(0);" class="me-1"
-                                                            data-bs-toggle="modal" data-bs-target="#alertModal"
+                                                        <a href="javascript:void(0);" class="me-1" data-bs-toggle="modal"
+                                                            data-bs-target="#alertModal"
                                                             ng-click="getLicenseId(license, '', 'ResetMACAlert')"
                                                             ng-show="license.status == 'PURCHASED'"
                                                             title="Reset Mac License">
@@ -660,7 +723,7 @@
                 <div class="modal-content">
                     <div class="modal-header bg-info">
                         <h5 class="modal-title text-white" id="generateLicenseModalLabel">Generate License Key</h5>
-                        <button type="button" class="btn-close"data-bs-dismiss="modal" aria-label="Close">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true"></span>
                         </button>
                     </div>
@@ -671,8 +734,8 @@
                             <div class="row">
                                 <div class="col-md-12 mb-3">
                                     <label for="productCode"> Product Code <span class="text-warning">*</span> </label>
-                                    <select id="productCode" name="productCode" class="form-control"
-                                        ng-model="productCode" required>
+                                    <select id="productCode" name="productCode" class="form-control" ng-model="productCode"
+                                        required>
                                         <option value=""> -- Select -- </option>
                                         <optgroup label="Packages">
                                             <option ng-repeat="package in packages"
@@ -694,8 +757,8 @@
 
                                 <div class="col-lg-6 mb-3">
                                     <label for="licenseCode"> License Code <span class="text-warning">*</span> </label>
-                                    <select id="licenseCode" name="licenseCode" class="form-control"
-                                        ng-model="licenseCode" required>
+                                    <select id="licenseCode" name="licenseCode" class="form-control" ng-model="licenseCode"
+                                        required>
                                         <option value=""> -- Select License Code -- </option>
                                         <option ng-repeat="licenseCode in licenseCodes" value="[[ licenseCode.code ]]">[[
                                             licenseCode.name ]]</option>
@@ -710,9 +773,8 @@
 
                                 <div class="col-lg-6 mb-3">
                                     <label for="counts"> Counts </label>
-                                    <input id="counts" type="number" name="counts" autocomplete="off"
-                                        min="1" max="20" class="form-control" placeholder="Counts"
-                                        ng-model="counts">
+                                    <input id="counts" type="number" name="counts" autocomplete="off" min="1" max="20"
+                                        class="form-control" placeholder="Counts" ng-model="counts">
 
                                     <div class="text-danger mt-1 text-xs"
                                         ng-show="generateLicenseForm.counts.$touched && generateLicenseForm.counts.$invalid">
@@ -723,8 +785,7 @@
 
                                 <div class="col-lg-6 mb-3">
                                     <label for="orderSource"> Order Source </label>
-                                    <select class="form-control" ng-model="orderSource" name="orderSource"
-                                        id="orderSource">
+                                    <select class="form-control" ng-model="orderSource" name="orderSource" id="orderSource">
                                         <option value=""> -- Select Order Source -- </option>
                                         <option value="LinkedIn"> LinkedIn </option>
                                         <option value="Mail"> Mail </option>
@@ -742,9 +803,8 @@
 
                                 <div class="col-lg-6 mb-3">
                                     <label for="orderReferenceNo"> Order Reference No </label>
-                                    <input id="orderReferenceNo" type="text" name="orderReferenceNo"
-                                        class="form-control" placeholder="Order Reference No"
-                                        ng-model="orderReferenceNo">
+                                    <input id="orderReferenceNo" type="text" name="orderReferenceNo" class="form-control"
+                                        placeholder="Order Reference No" ng-model="orderReferenceNo">
 
 
                                     <div class="text-danger mt-1 text-xs"
@@ -770,8 +830,8 @@
                                     <label for="orderTime"> Order Time </label>
                                     <datepicker date-format="dd-MM-yyyy"><!-- date-min-limit="[[ yesterdayDate ]]"-->
                                         <div class="input-group">
-                                            <input type="text" class="form-control" name="orderTime"
-                                                ng-model="orderTime" placeholder="Order Time" autocomplete="off">
+                                            <input type="text" class="form-control" name="orderTime" ng-model="orderTime"
+                                                placeholder="Order Time" autocomplete="off">
                                             <span class="input-group-text" style="cursor: pointer">
                                                 <i class="fa fa-lg fa-calendar"></i>
                                             </span>
@@ -787,8 +847,8 @@
 
                                 <div class="col-lg-6 mb-3">
                                     <label for="email"> Email </label>
-                                    <input id="email" type="email" name="email" class="form-control"
-                                        placeholder="email" ng-model="email">
+                                    <input id="email" type="email" name="email" class="form-control" placeholder="email"
+                                        ng-model="email">
 
                                     <div class="text-danger mt-1 text-xs"
                                         ng-show="generateLicenseForm.email.$touched && generateLicenseForm.email.$invalid">
@@ -854,7 +914,7 @@
                 <div class="modal-content">
                     <div class="modal-header bg-info">
                         <h5 class="modal-title text-white" id="licenseDetailModalLabel">License Details</h5>
-                        <button type="button" class="btn-close"data-bs-dismiss="modal" aria-label="Close">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true"></span>
                         </button>
                     </div>
@@ -870,12 +930,13 @@
                                 <div class="bg-white rounded text-dark px-2 py-2 ps-3 mh-42 border-bottom border-info"
                                     ng-bind="licenseDetail.license_type | textCapitalize"></div>
                             </div>
-                            <div class="col-md-4"  ng-show="activeTab === 'PACKAGE'">
+                            <div class="col-md-4" ng-show="activeTab === 'PACKAGE'">
                                 <div class="text-secondary mb-1"> Package Name :</div>
                                 <div class="bg-white rounded text-dark px-2 py-2 ps-3 mh-42 border-bottom border-info"
                                     ng-bind="licenseDetail.package.package_name"></div>
                             </div>
-                            <div class="col-md-4" ng-class="{'mt-3' : activeTab === 'PACKAGE'}" ng-show="activeTab === 'PRODUCT'">
+                            <div class="col-md-4" ng-class="{'mt-3' : activeTab === 'PACKAGE'}"
+                                ng-show="activeTab === 'PRODUCT'">
                                 <div class="text-secondary mb-1"> Product Name :</div>
                                 <div class="bg-white rounded text-dark px-2 py-2 ps-3 mh-42 border-bottom border-info"
                                     ng-bind="licenseDetail.product.product_name"></div>
@@ -947,6 +1008,11 @@
                                     ng-bind="licenseDetail.customer.email"></div>
                             </div>
                             <div class="col-md-4 mt-3">
+                                <div class="text-secondary mb-1"> Trimble Email :</div>
+                                <div class="bg-white rounded text-dark px-2 py-2 ps-3 mh-42 border-bottom border-info"
+                                    ng-bind="licenseDetail.trimble_email"></div>
+                            </div>
+                            <div class="col-md-4 mt-3">
                                 <div class="text-secondary mb-1"> Customer Phone :</div>
                                 <div class="bg-white rounded text-dark px-2 py-2 ps-3 mh-42 border-bottom border-info"
                                     ng-bind="licenseDetail.customer.phone"></div>
@@ -963,7 +1029,7 @@
                 <div class="modal-content">
                     <div class="modal-header bg-info">
                         <h5 class="modal-title text-white" id="updateModalLabel">Update Customer Details</h5>
-                        <button type="button" class="btn-close"data-bs-dismiss="modal" aria-label="Close">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true"></span>
                         </button>
                     </div>
@@ -977,8 +1043,8 @@
                             <div class="row">
                                 <div class="col-lg-6 mb-3">
                                     <label for="productCode"> MAC Address </label>
-                                    <input id="updateMacAddress" type="text" name="updateMacAddress"
-                                        class="form-control" placeholder="MAC Address" ng-model="updateMacAddress">
+                                    <input id="updateMacAddress" type="text" name="updateMacAddress" class="form-control"
+                                        placeholder="MAC Address" ng-model="updateMacAddress">
                                 </div>
 
                                 <div class="col-lg-6 mb-3">
@@ -997,8 +1063,8 @@
 
                                 <div class="col-lg-6 mb-3">
                                     <label for="counts"> Fist Name </label>
-                                    <input id="updateFirstName" type="text" name="updateFirstName"
-                                        class="form-control" placeholder="first name" ng-model="updateFirstName">
+                                    <input id="updateFirstName" type="text" name="updateFirstName" class="form-control"
+                                        placeholder="first name" ng-model="updateFirstName">
 
                                     <div class="text-danger mt-1 text-xs" ng-show="updateForm.updateFirstName.$touched">
                                         <span ng-show="updateForm.updateFirstName.$error.required">* The first name field
@@ -1044,7 +1110,7 @@
                 <div class="modal-content">
                     <div class="modal-header bg-info">
                         <h5 class="modal-title text-white" id="renewModalLabel">Renew License</h5>
-                        <button type="button" class="btn-close"data-bs-dismiss="modal" aria-label="Close">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true"></span>
                         </button>
                     </div>
@@ -1065,9 +1131,8 @@
                                 <div class="col-lg-6 mb-3">
                                     <label for="renewProductCode"> Product Code <span class="text-warning">*</span>
                                     </label>
-                                    <input id="renewProductCode" type="text" name="renewProductCode"
-                                        class="form-control" placeholder="Product Code" ng-model="renewProductCode"
-                                        readonly>
+                                    <input id="renewProductCode" type="text" name="renewProductCode" class="form-control"
+                                        placeholder="Product Code" ng-model="renewProductCode" readonly>
                                 </div>
 
                                 <div class="col-lg-6 mb-3">
@@ -1090,9 +1155,9 @@
                                 {{-- <div class="col-lg-6 mb-3" ng-show="renewPackageFlag">
                                     <label> Renewal For <span class="text-warning">*</span> </label>
                                     <div>
-                                        <input id="productType" type="radio" name="renewalType"
-                                            ng-model="renewalType" value="PRODUCT_CODE"
-                                            ng-required="renewPackageFlag"> <label for="productType">Product
+                                        <input id="productType" type="radio" name="renewalType" ng-model="renewalType"
+                                            value="PRODUCT_CODE" ng-required="renewPackageFlag"> <label
+                                            for="productType">Product
                                             Only</label>
                                         <input id="packageType" type="radio" name="renewalType" class="ms-2"
                                             ng-model="renewalType" value="PACKAGE" ng-required="renewPackageFlag">
@@ -1138,9 +1203,8 @@
                                         <input id="deactivateProductType" type="radio" name="deactivateType"
                                             ng-model="deactivateType" value="PRODUCT_CODE" ng-required="packageFlag">
                                         <label for="deactivateProductType">Product Only</label>
-                                        <input id="deactivatePackageType" type="radio" name="deactivateType"
-                                            class="ms-2" ng-model="deactivateType" value="PACKAGE"
-                                            ng-required="packageFlag"> <label
+                                        <input id="deactivatePackageType" type="radio" name="deactivateType" class="ms-2"
+                                            ng-model="deactivateType" value="PACKAGE" ng-required="packageFlag"> <label
                                             for="deactivatePackageType">Package</label>
                                     </div> --}}
                                 </div>
@@ -1154,7 +1218,7 @@
                         </div>
 
                         <div class="text-dark mb-2" ng-show="alertType == 'ResetMACAlert'">
-                            You’re about to clear the MAC Address. This action leads to revoke the access to the user
+                            You’re about to clear the MAC Address And Trimble Email. This action leads to revoke the access to the user
                             device. Are you sure?
                             <form name="resetMacForm" method="post" ng-submit="resetMAC()">
                                 <div class="col-lg-6 mb-3 mt-3">
@@ -1163,9 +1227,9 @@
                                     <input type="hidden" name="resetType" ng-model="resetType" />
                                     {{-- <label> Deactivate <span class="text-warning">*</span> </label>
                                     <div>
-                                        <input id="resetProductType" type="radio" name="resetType"
-                                            ng-model="resetType" value="PRODUCT" ng-required="packageFlag"> <label
-                                            for="resetProductType">Product Only</label>
+                                        <input id="resetProductType" type="radio" name="resetType" ng-model="resetType"
+                                            value="PRODUCT" ng-required="packageFlag"> <label for="resetProductType">Product
+                                            Only</label>
                                         <input id="resetPackageType" type="radio" name="resetType" class="ms-2"
                                             ng-model="resetType" value="PACKAGE" ng-required="packageFlag"> <label
                                             for="resetPackageType">Package</label>
@@ -1192,9 +1256,9 @@
                                         <input id="activateProductType" type="radio" name="activateType"
                                             ng-model="activateType" value="PRODUCT_CODE" ng-required="packageFlag">
                                         <label for="activateProductType">Product Only</label>
-                                        <input id="activatePackageType" type="radio" name="activateType"
-                                            class="ms-2" ng-model="activateType" value="PACKAGE"
-                                            ng-required="packageFlag"> <label for="activatePackageType">Package</label>
+                                        <input id="activatePackageType" type="radio" name="activateType" class="ms-2"
+                                            ng-model="activateType" value="PACKAGE" ng-required="packageFlag"> <label
+                                            for="activatePackageType">Package</label>
                                     </div> --}}
                                 </div>
 
@@ -1242,9 +1306,8 @@
                                             <input id="deleteProductType" type="radio" name="deleteType"
                                                 ng-model="deleteType" value="PRODUCT_CODE" ng-required="packageFlag">
                                             <label for="deleteProductType">Product Only</label>
-                                            <input id="deletePackageType" type="radio" name="deleteType"
-                                                class="ms-2" ng-model="deleteType" value="PACKAGE"
-                                                ng-required="packageFlag"> <label
+                                            <input id="deletePackageType" type="radio" name="deleteType" class="ms-2"
+                                                ng-model="deleteType" value="PACKAGE" ng-required="packageFlag"> <label
                                                 for="deletePackageType">Package</label>
                                         </div>
                                     </div> --}}
@@ -1290,12 +1353,11 @@
                                 <div class="col-lg-12 mb-3">
                                     <label for="password"> Password </label>
                                     <div class="input-group">
-                                        <input id="password"
-                                            type="[[ (passwordToggle == true) ? 'password' : 'text' ]]" name="password"
-                                            class="form-control" placeholder="Password" ng-model="password"
+                                        <input id="password" type="[[ (passwordToggle == true) ? 'password' : 'text' ]]"
+                                            name="password" class="form-control" placeholder="Password" ng-model="password"
                                             aria-describedby="input-addon" required>
-                                        <span class="input-group-text" id="input-addon"><i
-                                                class="fa fa-eye cursor-pointer" ng-click="togglePassword()"></i></span>
+                                        <span class="input-group-text" id="input-addon"><i class="fa fa-eye cursor-pointer"
+                                                ng-click="togglePassword()"></i></span>
                                     </div>
 
                                     <div class="text-danger mt-1 text-xs"
@@ -1331,8 +1393,8 @@
                             <thead>
                                 <tr>
                                     <!-- <th class="text-uppercase text-info text-xs font-weight-bolder opacity-7">
-                                                    Sno
-                                                </th> -->
+                                                                    Sno
+                                                                </th> -->
                                     <th class="text-center text-uppercase text-info text-xs font-weight-bolder opacity-7"
                                         ng-click="sortByHistoryField('entry_type')">
                                         Action <i class="fa fa-sort" aria-hidden="true"></i>
@@ -1390,8 +1452,7 @@
         </div>
 
         <!-- Generated License Keys Modal -->
-        <span id="generatedLicenseKeysModalBtn" data-bs-toggle="modal"
-            data-bs-target="#generatedLicenseKeysModal"></span>
+        <span id="generatedLicenseKeysModalBtn" data-bs-toggle="modal" data-bs-target="#generatedLicenseKeysModal"></span>
         <div class="modal fade" id="generatedLicenseKeysModal" role="dialog">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
@@ -1437,12 +1498,11 @@
                                 <div class="col-lg-12 mb-3">
                                     <label for="password"> Password </label>
                                     <div class="input-group">
-                                        <input id="password"
-                                            type="[[ (passwordToggle == true) ? 'password' : 'text' ]]" name="password"
-                                            class="form-control" placeholder="Password" ng-model="password"
+                                        <input id="password" type="[[ (passwordToggle == true) ? 'password' : 'text' ]]"
+                                            name="password" class="form-control" placeholder="Password" ng-model="password"
                                             aria-describedby="input-addon" required>
-                                        <span class="input-group-text" id="input-addon"><i
-                                                class="fa fa-eye cursor-pointer" ng-click="togglePassword()"></i></span>
+                                        <span class="input-group-text" id="input-addon"><i class="fa fa-eye cursor-pointer"
+                                                ng-click="togglePassword()"></i></span>
                                     </div>
 
                                     <div class="text-danger mt-1 text-xs"
@@ -1527,8 +1587,7 @@
                                         <i class="fa fa-eye text-info cursor-pointer" data-bs-toggle="modal"
                                             data-bs-target="#showSubLicenseKeyModal" title="Reveal License Key"
                                             ng-show="!license.license_key"
-                                            ng-click="getLicenseIdSub(license, ($index + 1)); clearFormData('showLicenseForm')"
-                                        ></i>
+                                            ng-click="getLicenseIdSub(license, ($index + 1)); clearFormData('showLicenseForm')"></i>
                                         <i class="fas fa-copy text-primary copy-text cursor-pointer d-none"
                                             ng-click="copyToClipboard($event.target, 'LicenseKey-field-sub-' + ($index + 1))"
                                             title="Copy"></i>
@@ -1560,7 +1619,8 @@
 
                             </tbody>
                         </table>
-                        <div class="mt-5 pagination-container" ng-class="{show: licenseProductData.length > 0 && totalSubPages > 1}">
+                        <div class="mt-5 pagination-container"
+                            ng-class="{show: licenseProductData.length > 0 && totalSubPages > 1}">
                             <subpagination></subpagination>
                         </div>
                     </div>

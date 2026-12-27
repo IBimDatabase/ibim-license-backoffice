@@ -439,6 +439,7 @@ app.controller('productController', function($scope, $http, $document, $timeout,
         $scope.productIdFilter = ($scope.productIdFilter) ? $scope.productIdFilter : '';
         $scope.durationFilter = ($scope.durationFilter) ? $scope.durationFilter : '';
         $scope.statusFilter = ($scope.statusFilter) ? $scope.statusFilter : '';
+        $scope.trimbleEmailFilter = ($scope.trimbleEmailFilter) ? $scope.trimbleEmailFilter : '';
         $scope.loading = true;
 
         if(pageNumber === undefined) {
@@ -2471,6 +2472,8 @@ app.controller('licenseController', function($scope, $http, $document, $timeout,
 });
 
 app.controller('licenseControllerV1', function($scope, $http, $document, $timeout, API_URL, $location) {
+
+    console.log('LICENSE CONTROLLER V1 LOADED - TEST');
     var pageNumber, dataFilterTimeout;
     $scope.totalPages = 0;
     $scope.currentPage = 1;
@@ -2678,6 +2681,7 @@ app.controller('licenseControllerV1', function($scope, $http, $document, $timeou
         $scope.orderReferenceNoFilter = ($scope.orderReferenceNoFilter) ? $scope.orderReferenceNoFilter : '';
         $scope.orderSourceFilter = ($scope.orderSourceFilter) ? $scope.orderSourceFilter : '';
         $scope.emailFilter = ($scope.emailFilter) ? $scope.emailFilter : '';
+        $scope.trimbleEmailFilter = ($scope.trimbleEmailFilter) ? $scope.trimbleEmailFilter : '';
         $scope.statusFilter = ($scope.statusFilter) ? $scope.statusFilter : '';
         $scope.purchaseFromDateFilter = ($scope.purchaseFromDateFilter) ? $scope.purchaseFromDateFilter : '';
         $scope.purchaseToDateFilter = ($scope.purchaseToDateFilter) ? $scope.purchaseToDateFilter : '';
@@ -2707,6 +2711,7 @@ app.controller('licenseControllerV1', function($scope, $http, $document, $timeou
             'order_reference_no': $scope.orderReferenceNoFilter,
             'order_source': $scope.orderSourceFilter,
             'email': $scope.emailFilter,
+            'trimble_email': $scope.trimbleEmailFilter,
             'status': $scope.statusFilter,
             'purchased_date_from': $scope.purchaseFromDateFilter,
             'purchased_date_to': $scope.purchaseToDateFilter,
@@ -2715,6 +2720,9 @@ app.controller('licenseControllerV1', function($scope, $http, $document, $timeou
             'type': $scope.activeTab
 
         }
+        console.log('Trimble Email Filter:', $scope.trimbleEmailFilter);
+        console.log('API Payload:', angular.copy(payload));
+        console.log('Has trimble_email:', Object.prototype.hasOwnProperty.call(payload, 'trimble_email'));
         // let url = 'list/active/product/licenses';
         // if($scope.activeTab == 'PACKAGE'){
         let url = 'list/active/package/licenses';

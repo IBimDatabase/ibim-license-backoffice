@@ -1077,11 +1077,13 @@ class LicenseKeyService
                     $temp_row['package_code']=$value->package_code;
                     $temp_row['second_mac_id']=$value->second_mac_id;
                     $temp_row['active_mac_id']=$value->active_mac_id;
+                    $temp_row['trimble_email']=$value->trimble_email;
                     $temp_row['number_of_mac_id']=$value->number_of_mac_id;
                     $result[]=$temp_row;
                 }
             }
         }
+        log::info('License Products: ' . json_encode($result));
         return $result;
     }
     public static function getLicensesData($data, $user=null, $perPage=10)
@@ -1326,6 +1328,7 @@ class LicenseKeyService
         } else {
             $query->whereNull('pa.id');
         }
+
         if (!empty($data['license_key'])){
             $query->where('plk.license_key', 'like', '%'. $data['license_key']. '%');
         }
@@ -1343,6 +1346,9 @@ class LicenseKeyService
         }
         if (!empty($data['email'])){
             $query->where('c.email', 'like', '%'. $data['email']. '%');
+        }
+        if (!empty($data['trimble_email'])){
+            $query->where('plk.trimble_email', 'like', '%'. $data['trimble_email']. '%');
         }
         if (!empty($data['status']))
         {
@@ -1395,6 +1401,7 @@ class LicenseKeyService
                 $sub->orWhere('plk.license_key', 'like', '%'. $data['search']. '%');
                 $sub->orWhere('plk.license_type', 'like', '%'. $data['search']. '%');
                 $sub->orWhere('plk.mac_address', 'like', '%'. $data['search']. '%');
+                $sub->orWhere('plk.trimble_email', 'like', '%'. $data['search']. '%');
             });
         }
 
@@ -1438,21 +1445,42 @@ class LicenseKeyService
         $result=[];
         if(!empty($licence_data)){
             foreach ($licence_data as $key => $value) {
-                
+                log::info('License Data: ' . json_encode($value));
                 $temp_row=[];
                 $temp_row['license_type_id']=$value->license_type_id;
                 $temp_row['product_id']=$value->product_id;
                 $temp_row['package_id']=$value->package_id;
                 $temp_row['license_uuid']=$value->license_uuid;
                 $temp_row['license_type']=$value->license_type;
-                if(in_array(@$user->email, self::SHOW_LICENSE_KEY) || !empty($is_system)){
-                    $temp_row['license_key']=$value->license_key;
-                }
-                
+                // if(in_array(@$user->email, self::SHOW_LICENSE_KEY) || !empty($is_system)){
+                //     $temp_row['license_key']=$value->license_key;
+                // }
+                // if(!empty($value->expiry_date) && $value->expiry_date < date('Y-m-d H:i:s')){
+                //     $temp_row['status']='Deactivated';
+                // }else{
+                //     if(!empty($value->mac_address) || !empty($value->trimble_email) || !empty($value->second_mac_id) || !empty($value->active_mac_id)){
+                //         $temp_row['status']='Activated';
+                //     }else{
+                //         $temp_row['status']='Available';
+                //     }
+                // }
+
                 $temp_row['mac_address']=$value->mac_address;
+                $temp_row['trimble_email']=$value->trimble_email;
                 $temp_row['license_info']=$value->license_info;
                 $temp_row['expiry_date']=$value->expiry_date;
                 $temp_row['purchased_date']=$value->purchased_date;
+                // if($value->status =='PURCHASED')
+                // {
+                //     log::info('License Expiry Date: ' . $value->status . ' - ' . $value->license_key);
+                //     if(!empty($value->expiry_date) && $value->expiry_date < date('Y-m-d H:i:s')){
+                //         $temp_row['status']='EXPIRED';
+                //     }else{
+                //         $temp_row['status']='AVAILABLE';
+                //     }
+                // } else {
+                //     $temp_row['status']=$value->status;
+                // }
                 $temp_row['status']=$value->status;
                 $temp_row['wp_order_item_id']=$value->wp_order_item_id;
                 $temp_row['customer_id']=$value->customer_id;
@@ -1989,11 +2017,12 @@ class LicenseKeyService
     public static function resetMacAddressProcess($data)
     {
         $existProductLicenseKey = ProductLicenseKeys::where('license_uuid', $data['id'])->first();
-
+        log::info('Reset MAC Address Data: ' . json_encode($existProductLicenseKey));
         if (!empty($existProductLicenseKey))
         {
             $updateData = [
                 'mac_address' => '',
+                'trimble_email' => '',
                 'updated_by' => auth()->user()->id,
             ];
 
@@ -2210,6 +2239,7 @@ class LicenseKeyService
     {
         $licenses = [];
         $existProductLicenseKey = ProductLicenseKeys::where('license_uuid', $data['id'])->first();
+        log::info('Reset MAC Address Data: ' . json_encode($existProductLicenseKey));
         if(!empty($existProductLicenseKey)){
             if ($data['type'] == 'PRODUCT')
             {
@@ -2224,9 +2254,10 @@ class LicenseKeyService
                 foreach ($productLicenseKeys as $key => $value) {
                     $updateData = [
                         'mac_address' => '',
+                        'trimble_email' => '',
                         'updated_by' => $user->id,
                     ];
-        
+                    log::info('Update Data: ' . json_encode($updateData));
                     if ($existProductLicenseKey->status == 'PURCHASED')
                     {
                         $updateData['status'] = 'AVAILABLE';
@@ -2235,6 +2266,7 @@ class LicenseKeyService
                     $productLicenseKey = ProductLicenseKeys::updateRecord($updateData, $value->license_uuid);
                     if ($productLicenseKey){
                         $productLicenseKey = LicenseKeyService::getLicenseRelationalData($productLicenseKey);
+                        log::info('Reset MAC Address Data: ' . json_encode($productLicenseKey));
                         if ( !empty($value->mac_address) && empty($productLicenseKey->mac_address) )
                         {
                             $licenseAuditData = [
@@ -2243,6 +2275,7 @@ class LicenseKeyService
                                 'entry_type' => 'MAC_ADDRESS_RESET',
                                 'license_key' => $productLicenseKey->license_key,
                                 'mac_address' => $value->mac_address,
+                                'trimble_email' => $value->trimble_email,
                                 'user_id' => auth()->user()->id
                             ];
 
